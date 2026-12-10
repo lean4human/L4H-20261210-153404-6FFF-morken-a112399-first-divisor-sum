@@ -24,6 +24,30 @@
           "value": "该恒等式将互素条件下的莫比乌斯部分和表示为按因数索引的较短莫比乌斯和，建立对所有正整数成立的精确算术关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The OEIS offset starts at 1. The unit divisor is always retained and its inner sum extends to n. The input n = 1 gives the unit term on both sides.",
+        "correspondence": {
+          "conclusion": "The defining sum of a(n) equals the nested sum over positive d dividing n with nonzero Möbius value, and over m coprime to d through n/d.",
+          "correspondence": "Target.lean expands the sequence definition on the left and implements the two filtered finsets and the positive divisor sum on the right.",
+          "definitions": "Use the integer Möbius function A008683 and expand a(n) as its coprime partial sum in the closed interval from 1 to n.",
+          "hypotheses": "All positive natural n are admitted. The divisor test and coprimality tests specify summation indices for the selected equality.",
+          "reviewer": "site-review-feYqpSHmmlh196FQyDfKm2i2frPme53-nuenVxkqz2k",
+          "scope": "The complete first conjecture at OEIS source line 169 is the target. Line 172 records the independent radical-restricted Mertens identity.",
+          "source_statement": "OEIS A112399 revision 41, NAME, OFFSET and the first FORMULA line from Jamie Morken’s two-conjecture block."
+        },
+        "dependencies": "The frozen target imports Mathlib’s Möbius arithmetic function. The later Trureturing theorem is cited as prior-solution and is used only by Solution.lean.",
+        "domains": "The input and all three summation indices are natural numbers with the indicated positive bounds. Both sides take values in the integers.",
+        "evidence": {
+          "audit_sha256": "7f2009e7892c228e4ee6c92ff2bd09fcc72e2298d755d5dd40c97e52b4784f39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9cc45e700d13b99145d820810d4f2e5ab1d94c490faddeb3c7aa83fd1c305013"
+        },
+        "nonvacuity": "Positive inputs exist and each sum admits its unit index. The target covers positive nonsquarefree inputs such as n = 4.",
+        "preparer": "site-publication-76c41b0306574756f668e8258997d276cba81681",
+        "reviewer": "site-review-feYqpSHmmlh196FQyDfKm2i2frPme53-nuenVxkqz2k",
+        "source_sha256": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372",
+        "target_digest": "5d5f76f7d960099f0ab0ecea84a24f5eac68ee3bb93bc7b62a1193fc6438c2cf"
+      },
       "source": {
         "authors": [
           "Jamie Morken"
@@ -34,7 +58,7 @@
         "revision": "76c41b0306574756f668e8258997d276cba81681",
         "sha256": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d5f76f7d960099f0ab0ecea84a24f5eac68ee3bb93bc7b62a1193fc6438c2cf"
     }
   }

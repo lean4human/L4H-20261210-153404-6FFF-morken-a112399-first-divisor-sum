@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The variable $n$ ranges over all positive integers.",
+      "id": "positive-input",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Möbius function $\\mu$ takes values in $\\mathbb Z$, with $\\mu(1)=1$, $\\mu(t)=(-1)^r$ if $t$ is a product of $r$ distinct primes, and $\\mu(t)=0$ when $t$ is divisible by the square of a prime.",
+      "id": "integer-moebius",
+      "lean_fragment": "import Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu$ denote the integer-valued Möbius function, and for every positive integer $n$ define\n$$a(n)=\\sum_{\\substack{1\\le k\\le n\\\\\\gcd(k,n)=1}}\\mu(k).$$",
+      "id": "coprime-sum-definition",
+      "lean_fragment": "(∑ k ∈ (Icc 1 n).filter (fun k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The outer sum ranges over positive divisors $d$ of $n$ with $\\mu(d)\\ne 0$.",
+      "id": "positive-divisor-filter",
+      "lean_fragment": "∑ d ∈ n.divisors.filter (fun d => moebius d ≠ 0),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{\\substack{d\\mid n\\\\\\mu(d)\\ne 0}}\\ \\sum_{\\substack{1\\le m\\le n/d\\\\\\gcd(m,d)=1}}\\mu(m).$$",
+      "id": "coprime-inner-sum",
+      "lean_fragment": "∑ m ∈ (Icc 1 (n / d)).filter (fun m => m.Coprime d), moebius m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n$$a(n)=\\sum_{\\substack{d\\mid n\\\\\\mu(d)\\ne 0}}\\ \\sum_{\\substack{1\\le m\\le n/d\\\\\\gcd(m,d)=1}}\\mu(m).$$",
+      "id": "first-identity",
+      "lean_fragment": "(∑ k ∈ (Icc 1 n).filter (fun k => k.Coprime n), moebius k) =\n      ∑ d ∈ n.divisors.filter (fun d => moebius d ≠ 0),\n        ∑ m ∈ (Icc 1 (n / d)).filter (fun m => m.Coprime d), moebius m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76c41b0306574756f668e8258997d276cba81681",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete first equality, with signed integer values, inclusive bounds and both original coprimality conditions for every positive input.",
+      "credit": "Jamie Morken proposed the first identity on 18 September 2026. OEIS credits Leroy Quet for the sequence entry. The fixed Trureturing declaration gives the later complete Lean proof.",
+      "motivation": "The conjecture compares the coprime Möbius partial sum defining OEIS A112399 with a sum of Möbius partial sums indexed by positive divisors.",
+      "statement": "Let $\\mu$ denote the integer-valued Möbius function, and for every positive integer $n$ define\n$$a(n)=\\sum_{\\substack{1\\le k\\le n\\\\\\gcd(k,n)=1}}\\mu(k).$$\nProve that for every positive integer $n$,\n$$a(n)=\\sum_{\\substack{d\\mid n\\\\\\mu(d)\\ne 0}}\\ \\sum_{\\substack{1\\le m\\le n/d\\\\\\gcd(m,d)=1}}\\mu(m).$$",
+      "title": "Morken's first divisor-sum conjecture for OEIS A112399"
+    },
+    "zh": {
+      "contribution": "形式化目标涵盖第一条恒等式的全部正整数输入，保留整数值、闭区间、正因数筛选及两处互素条件。",
+      "credit": "Jamie Morken 于 2026 年 9 月 18 日提出第一条猜想。OEIS 将数列条目署名为 Leroy Quet。Trureturing 的固定声明给出后续完整 Lean 证明。",
+      "motivation": "该猜想把定义 OEIS A112399 的互素莫比乌斯部分和，与按正因数索引的莫比乌斯部分和联系起来。",
+      "statement": "设 $\\mu$ 为整数值莫比乌斯函数。对每个正整数 $n$，定义\n$$a(n)=\\sum_{\\substack{1\\le k\\le n\\\\\\gcd(k,n)=1}}\\mu(k).$$\n证明对每个正整数 $n$ 都有\n$$a(n)=\\sum_{\\substack{d\\mid n\\\\\\mu(d)\\ne 0}}\\ \\sum_{\\substack{1\\le m\\le n/d\\\\\\gcd(m,d)=1}}\\mu(m).$$",
+      "title": "Morken 关于 OEIS A112399 的第一个除数和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153404-6FFF-morken-a112399-first-divisor-sum",
+  "review_scope": {
+    "boundary_cases": "The OEIS offset starts at 1. The unit divisor is always retained and its inner sum extends to n. The input n = 1 gives the unit term on both sides.",
+    "correspondence": {
+      "conclusion": "The defining sum of a(n) equals the nested sum over positive d dividing n with nonzero Möbius value, and over m coprime to d through n/d.",
+      "correspondence": "Target.lean expands the sequence definition on the left and implements the two filtered finsets and the positive divisor sum on the right.",
+      "definitions": "Use the integer Möbius function A008683 and expand a(n) as its coprime partial sum in the closed interval from 1 to n.",
+      "hypotheses": "All positive natural n are admitted. The divisor test and coprimality tests specify summation indices for the selected equality.",
+      "reviewer": "site-review-feYqpSHmmlh196FQyDfKm2i2frPme53-nuenVxkqz2k",
+      "scope": "The complete first conjecture at OEIS source line 169 is the target. Line 172 records the independent radical-restricted Mertens identity.",
+      "source_statement": "OEIS A112399 revision 41, NAME, OFFSET and the first FORMULA line from Jamie Morken’s two-conjecture block."
+    },
+    "dependencies": "The frozen target imports Mathlib’s Möbius arithmetic function. The later Trureturing theorem is cited as prior-solution and is used only by Solution.lean.",
+    "domains": "The input and all three summation indices are natural numbers with the indicated positive bounds. Both sides take values in the integers.",
+    "nonvacuity": "Positive inputs exist and each sum admits its unit index. The target covers positive nonsquarefree inputs such as n = 4.",
+    "preparer": "site-publication-76c41b0306574756f668e8258997d276cba81681",
+    "reviewer": "site-review-feYqpSHmmlh196FQyDfKm2i2frPme53-nuenVxkqz2k",
+    "source_sha256": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372",
+    "target_digest": "5d5f76f7d960099f0ab0ecea84a24f5eac68ee3bb93bc7b62a1193fc6438c2cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jamie Morken"
+    ],
+    "locator": "OEIS A112399, rev. 41 (19 September 2026), NAME and FORMULA, the first of the conjectures attributed to Jamie Morken on 18 September 2026.",
+    "path": "README.md",
+    "prior_credit": "Jamie Morken proposed the identity in OEIS A112399 on 18 September 2026. The Trureturing team has a complete Lean proof of the first conjecture for all positive integers, in D5.S3.Arith.MoebiusLogarithmic.MorkenFirstDivisorSum.result, lines 60–113 of the cited fixed file.",
+    "revision": "76c41b0306574756f668e8258997d276cba81681",
+    "sha256": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372"
+  },
+  "source_digest": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372",
+  "sources": {
+    "README.md": {
+      "sha256": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.ArithmeticFunction.Moebius\n\nopen Finset ArithmeticFunction\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    (∑ k ∈ (Icc 1 n).filter (fun k => k.Coprime n), moebius k) =\n      ∑ d ∈ n.divisors.filter (fun d => moebius d ≠ 0),\n        ∑ m ∈ (Icc 1 (n / d)).filter (fun m => m.Coprime d), moebius m\n",
+    "state": "preparing",
+    "target_digest": "5d5f76f7d960099f0ab0ecea84a24f5eac68ee3bb93bc7b62a1193fc6438c2cf"
+  },
+  "target_id": "proposition"
+}

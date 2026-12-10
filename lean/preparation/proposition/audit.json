@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower input n = 1 is included and the OEIS offset leaves the input n = 0 outside the domain.",
+      "clause": "positive-input",
+      "conclusion": "After introducing n and its positivity, the target asserts the exact equality of the two integer-valued sums.",
+      "definitions": "Lean uses natural numbers with a positivity premise, which gives exactly the positive integer domain in the OEIS entry.",
+      "dependencies": "The positivity premise is also the sole premise of the fixed upstream theorem on its natural number argument.",
+      "hypotheses": "The sole premise on n is 0 < n. Composite and nonsquarefree positive n are part of the quantified domain.",
+      "nonvacuity": "The premise is realized at n = 1, and n = 4 is an included nonsquarefree input.",
+      "quantifiers": "The original sequence starts at index 1, so the identity quantifies universally over every positive integer n.",
+      "scope_and_credit": "The domain comes from the OEIS offset and applies to Jamie Morken’s first conjecture, with the full range verified against Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit value μ(1) = 1 is included, and an argument divisible by a prime square has value zero.",
+      "clause": "integer-moebius",
+      "conclusion": "Every summand is the signed integer Möbius value of the relevant variable, and the divisor test compares that same function with zero.",
+      "definitions": "The imported Mathlib arithmetic function has integer values and agrees with A008683, including its unit value, signed squarefree values and vanishing on square multiples.",
+      "dependencies": "The target imports Mathlib.NumberTheory.ArithmeticFunction.Moebius, which supplies the canonical arithmetic function used on both sides.",
+      "hypotheses": "Positivity of k and m comes from their interval bounds, and positivity of d comes from membership in the divisors of positive n.",
+      "nonvacuity": "The permitted values include μ(1) = 1 and μ(2) = −1, confirming signed arithmetic on the input domain.",
+      "quantifiers": "The Möbius definition applies to the positive natural arguments k, m and d encountered in the sums and filter.",
+      "scope_and_credit": "OEIS A112399 names A008683 in the sequence definition, and the recorded Trureturing theorem invokes the same Mathlib function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index k = 1 always qualifies. The index k = n is within the interval and qualifies at n = 1.",
+      "clause": "coprime-sum-definition",
+      "conclusion": "This sum is exactly the left side of the identity in the target and matches the NAME definition in OEIS.",
+      "definitions": "The manuscript uses a(n) for the sequence value. The target expands it as the filtered sum of moebius k on Finset.Icc 1 n.",
+      "dependencies": "The expansion uses Finset.Icc, Nat.Coprime and the integer-valued Mathlib Möbius function.",
+      "hypotheses": "The predicate k.Coprime n expresses gcd(k,n) = 1, and the bound Icc 1 n gives both endpoint inequalities.",
+      "nonvacuity": "The left filter always admits k = 1 for positive n, including the singleton interval at n = 1.",
+      "quantifiers": "For each permitted n, the left finite sum is taken over all natural k in the inclusive interval from 1 to n satisfying coprimality.",
+      "scope_and_credit": "This is the OEIS sequence definition, distinct from Jamie Morken’s conjectured equality. The entry credits Leroy Quet for A112399.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor d = 1 is always retained. The divisor d = n is retained exactly when its Möbius value is nonzero.",
+      "clause": "positive-divisor-filter",
+      "conclusion": "Each eligible divisor contributes the complete inner sum indexed by that same d. The formula retains the source divisor multiplicity of one.",
+      "definitions": "In this domain n.divisors enumerates the positive divisors, and the added filter is exactly moebius d ≠ 0.",
+      "dependencies": "The outer sum depends on the natural divisor finset and the same integer Möbius function used in the summands.",
+      "hypotheses": "Membership in n.divisors supplies d ∣ n and d > 0. The nonzero test applies to d, while n has the sole positivity premise.",
+      "nonvacuity": "Because μ(1) = 1, the outer filter has an element for each positive n even when μ(n) = 0.",
+      "quantifiers": "For each positive n the outer finite sum visits every positive divisor d of n with a nonzero Möbius value.",
+      "scope_and_credit": "This divisor restriction is the first A112399 FORMULA identity and agrees with the corresponding filter in the fixed Trureturing result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 1 the upper bound is n and every m qualifies. At an eligible d = n the interval consists of m = 1.",
+      "clause": "coprime-inner-sum",
+      "conclusion": "The inner sum contributes moebius m for each qualifying m and yields the right-hand term for its divisor d.",
+      "definitions": "Lean uses Icc 1 (n / d) with Nat.Coprime m d. Since d is positive and divides n, natural division gives the exact quotient.",
+      "dependencies": "The exact quotient uses the divisibility encoded by n.divisors. Finset.Icc and Nat.Coprime implement the remaining restrictions.",
+      "hypotheses": "The inner predicate is gcd(m,d) = 1, with d from the outer sum, and the quotient interval is closed at both ends.",
+      "nonvacuity": "An included divisor satisfies 1 ≤ d ≤ n and therefore n/d ≥ 1. The index m = 1 always passes coprimality.",
+      "quantifiers": "For each qualifying divisor d, the inner sum ranges over every natural m from 1 through the inclusive upper bound n/d.",
+      "scope_and_credit": "The first Morken formula explicitly uses the pair m,d in the inner gcd. This is also the pair in the fixed Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both sides consist of the unit Möbius term. Larger inputs include arbitrary positive nonsquarefree integers.",
+      "clause": "first-identity",
+      "conclusion": "The positive target is equality of the two full sums. The fixed theorem has the same equality and yields wishpool_solution with n and its positivity.",
+      "definitions": "Lean uses the expanded OEIS definition on the left and the full nested divisor sum on the right, over the integer Möbius function.",
+      "dependencies": "The target uses the pinned Mathlib import. For the separate solution submission, Trureturing’s fixed theorem states the whole target body.",
+      "hypotheses": "The sole input restriction is positivity. Interval bounds and both coprimality tests belong to their respective summation indices.",
+      "nonvacuity": "Both sides have qualifying terms at every positive input. Their exact signed equality is the substantive assertion of the conjecture.",
+      "quantifiers": "The equality is asserted for each positive natural n, with the divisor and interval indices locally bound by their finite sums.",
+      "scope_and_credit": "The source identifies this as the first Jamie Morken conjecture. The later Trureturing proof is recorded with the prior-solution role.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9cc45e700d13b99145d820810d4f2e5ab1d94c490faddeb3c7aa83fd1c305013",
+  "repository": "lean4human/L4H-20261210-153404-6FFF-morken-a112399-first-divisor-sum",
+  "reviewer_operation": "site-review-feYqpSHmmlh196FQyDfKm2i2frPme53-nuenVxkqz2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 41 identifies A008683 in NAME, sets the offset to 1, and places the divisor-sum identity first in Jamie Morken’s explicitly labelled conjecture block. The selected identity is fully represented by the frozen domain, integer Möbius values, both finite interval bounds, the two coprimality conditions and the positive divisor filter. The next FORMULA line poses a separate identity involving A007947 and A002321. The fixed Lean theorem establishes the first identity for each positive n.",
+  "source_digest": "b9dccf2c901aec9595cca8b37ccbdb62fca1f28545562736f5516a7e89df6372",
+  "target_id": "proposition"
+}
